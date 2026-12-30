@@ -4,6 +4,10 @@ Searches GitHub for pull requests authored by OWNER in repositories they do
 not own, then writes assets/oss-card.svg and rewrites the README block between
 <!-- OSS:START --> and <!-- OSS:END -->. Runs in GitHub Actions with
 GITHUB_TOKEN; public data only.
+
+The README shows the live version of the card, api/oss-card.js in the portfolio
+repository, which falls back to assets/oss-card.svg. Keep ORGS and EXCLUDE in
+step with it.
 """
 import json
 import os
