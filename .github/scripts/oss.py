@@ -1,4 +1,4 @@
-"""Build the open-source contributions card and README table.
+"""Build the open-source contributions card and README lists.
 
 Searches GitHub for pull requests authored by OWNER in repositories they do
 not own, then writes assets/oss-card.svg and rewrites the README block between
@@ -43,7 +43,7 @@ ORGS = {
     "ray-project": "Ray", "openvinotoolkit": "OpenVINO", "jenkinsci": "Jenkins", "ceph": "Ceph",
 }
 
-# The fix shown for an organisation; without an entry the newest one is used.
+# Listed first for an organisation; the rest follow, newest first.
 HIGHLIGHTS = {
     "kubernetes-client/python/pull/2902",
     "microsoft/garnet/pull/2528",
@@ -121,7 +121,10 @@ def card(merged, projects):
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
         'font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">',
-        "<style>g{animation:f .5s ease both}@keyframes f{from{opacity:0}}</style>",
+        "<style>g{animation:f .5s ease both}.bar{transform-box:fill-box;transform-origin:left;"
+        "animation:grow 1s cubic-bezier(.2,.8,.2,1) both}@keyframes f{from{opacity:0}}"
+        "@keyframes grow{from{transform:scaleX(0)}}"
+        "@media (prefers-reduced-motion:reduce){g,.bar{animation:none}}</style>",
         '<defs><linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#bb9af7"/>'
         '<stop offset="1" stop-color="#7aa2f7"/></linearGradient></defs>',
         f'<rect x="0.5" y="0.5" width="{w-1}" height="{h-1}" rx="14" fill="#1a1b27" stroke="#2f334d"/>',
@@ -141,31 +144,41 @@ def card(merged, projects):
             f'<text x="32" y="{y+5}" font-size="14" font-weight="600" fill="#c0caf5">{escape(name)}'
             f'<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">{escape(note)}</tspan></text>',
             f'<rect x="{bar_x}" y="{y-7}" width="{bar_w}" height="14" rx="7" fill="#24283b"/>',
-            f'<rect x="{bar_x}" y="{y-7}" width="{max(14, bar_w * n / most):.1f}" height="14" rx="7" fill="{palette[i % len(palette)]}"/>',
+            f'<rect class="bar" style="animation-delay:{0.06*i+0.15:.2f}s" x="{bar_x}" y="{y-7}" width="{max(14, bar_w * n / most):.1f}" height="14" rx="7" fill="{palette[i % len(palette)]}"/>',
             f'<text x="{w-32}" y="{y+5}" font-size="13" text-anchor="end" fill="#a9b1d6">{n}</text>',
             "</g>",
         ]
     return "\n".join(parts + ["</svg>"]) + "\n"
 
 
-def table(merged, other, review):
-    lines = ["| Organisation | Projects | Example fix |", "|:--|:--|:--|"]
+def section(name, repos, owner):
+    """A click-to-expand list of every merged pull request of an organisation."""
+    prs = [(repo, pr) for repo, items in repos.items() for pr in items]
+    prs.sort(key=lambda x: x[1]["created_at"], reverse=True)
+    prs.sort(key=lambda x: x[1]["html_url"].split("github.com/")[1] not in HIGHLIGHTS)
+    projects = " · ".join(label(r) for r in sorted(repos, key=lambda r: -len(repos[r])))
+    projects = "" if projects.lower() == name.lower() else f" · <i>{projects}</i>"
+    lines = [
+        "<details>",
+        f'<summary><img src="https://github.com/{owner}.png?size=40" width="20" height="20" align="top" alt="" />'
+        f"&nbsp; <b>{name}</b> · {len(prs)} merged{projects}</summary>",
+        "",
+    ]
+    for repo, pr in prs:
+        prefix = f"**{label(repo)}**: " if len(repos) > 1 else ""
+        lines.append(f"- {prefix}[{clean(pr['title'])}]({pr['html_url']})")
+    return lines + ["", "</details>", ""]
+
+
+def sections(merged, other, review):
+    lines = []
     for name, repos in merged.items():
-        prs = [pr for r in repos.values() for pr in r]
-        pick = next((pr for pr in prs if pr["html_url"].split("github.com/")[1] in HIGHLIGHTS), prs[0])
-        owner = pick["repository_url"].split("/")[-2]
-        names = " · ".join(
-            f"[{label(r)}](https://github.com/{r})" for r in sorted(repos, key=lambda r: -len(repos[r]))
-        )
-        lines.append(
-            f'| <img src="https://github.com/{owner}.png?size=40" width="20" height="20" align="top" alt="" />&nbsp; '
-            f"[**{name}**]({link(repos, 'merged')}) | {names} | [{clean(pick['title'])}]({pick['html_url']}) |"
-        )
+        lines += section(name, repos, next(iter(repos)).split("/")[0])
     if other:
-        lines += ["", "**Also merged in:** " + " · ".join(f"[{r.split('/')[1]}]({link([r], 'merged')})" for r in other)]
+        lines += ["**Also merged in:** " + " · ".join(f"[{r.split('/')[1]}]({link([r], 'merged')})" for r in other), ""]
     if review:
-        lines += ["", "**In review:** " + " · ".join(f"[{n}]({link(r, 'open')})" for n, r in review.items())]
-    return "\n".join(lines)
+        lines += ["**In review:** " + " · ".join(f"[{n}]({link(r, 'open')})" for n, r in review.items())]
+    return "\n".join(lines).rstrip()
 
 
 def main():
@@ -180,7 +193,7 @@ def main():
         f.write(card(merged, projects))
     with open("README.md", encoding="utf-8") as f:
         readme = f.read()
-    block = f"<!-- OSS:START -->\n{table(merged, other, review)}\n<!-- OSS:END -->"
+    block = f"<!-- OSS:START -->\n\n{sections(merged, other, review)}\n\n<!-- OSS:END -->"
     readme, n = re.subn(r"<!-- OSS:START -->.*?<!-- OSS:END -->", lambda _: block, readme, flags=re.S)
     if n != 1:
         raise SystemExit("README.md needs exactly one OSS:START / OSS:END block")
