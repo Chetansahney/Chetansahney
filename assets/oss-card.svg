@@ -6,52 +6,52 @@
 <text x="32" y="78" font-size="14" fill="#a9b1d6">Fixes merged upstream in <tspan fill="#c0caf5" font-weight="700">29</tspan> open-source projects</text>
 <line x1="32" y1="98" x2="788" y2="98" stroke="#2f334d"/>
 <g style="animation-delay:0.00s">
-<text x="32" y="133" font-size="14" font-weight="600" fill="#c0caf5">Kubernetes<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">kubernetes-client/python</tspan></text>
+<text x="32" y="133" font-size="14" font-weight="600" fill="#c0caf5">Microsoft<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">7 projects</tspan></text>
 <rect x="330" y="121" width="410" height="14" rx="7" fill="#24283b"/>
-<rect x="330" y="121" width="76.9" height="14" rx="7" fill="#bb9af7"/>
-<text x="788" y="133" font-size="13" text-anchor="end" fill="#a9b1d6">6</text>
+<rect x="330" y="121" width="410.0" height="14" rx="7" fill="#bb9af7"/>
+<text x="788" y="133" font-size="13" text-anchor="end" fill="#a9b1d6">32</text>
 </g>
 <g style="animation-delay:0.06s">
-<text x="32" y="167" font-size="14" font-weight="600" fill="#c0caf5">Microsoft<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">7 projects</tspan></text>
+<text x="32" y="167" font-size="14" font-weight="600" fill="#c0caf5">Apache<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">4 projects</tspan></text>
 <rect x="330" y="155" width="410" height="14" rx="7" fill="#24283b"/>
-<rect x="330" y="155" width="410.0" height="14" rx="7" fill="#7aa2f7"/>
-<text x="788" y="167" font-size="13" text-anchor="end" fill="#a9b1d6">32</text>
+<rect x="330" y="155" width="166.6" height="14" rx="7" fill="#7aa2f7"/>
+<text x="788" y="167" font-size="13" text-anchor="end" fill="#a9b1d6">13</text>
 </g>
 <g style="animation-delay:0.12s">
-<text x="32" y="201" font-size="14" font-weight="600" fill="#c0caf5">AWS<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">2 projects</tspan></text>
+<text x="32" y="201" font-size="14" font-weight="600" fill="#c0caf5">Lance<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9"></tspan></text>
 <rect x="330" y="189" width="410" height="14" rx="7" fill="#24283b"/>
-<rect x="330" y="189" width="38.4" height="14" rx="7" fill="#7dcfff"/>
-<text x="788" y="201" font-size="13" text-anchor="end" fill="#a9b1d6">3</text>
+<rect x="330" y="189" width="166.6" height="14" rx="7" fill="#7dcfff"/>
+<text x="788" y="201" font-size="13" text-anchor="end" fill="#a9b1d6">13</text>
 </g>
 <g style="animation-delay:0.18s">
-<text x="32" y="235" font-size="14" font-weight="600" fill="#c0caf5">Apache<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">4 projects</tspan></text>
+<text x="32" y="235" font-size="14" font-weight="600" fill="#c0caf5">Kubernetes<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">kubernetes-client/python</tspan></text>
 <rect x="330" y="223" width="410" height="14" rx="7" fill="#24283b"/>
-<rect x="330" y="223" width="166.6" height="14" rx="7" fill="#73daca"/>
-<text x="788" y="235" font-size="13" text-anchor="end" fill="#a9b1d6">13</text>
+<rect x="330" y="223" width="76.9" height="14" rx="7" fill="#73daca"/>
+<text x="788" y="235" font-size="13" text-anchor="end" fill="#a9b1d6">6</text>
 </g>
 <g style="animation-delay:0.24s">
-<text x="32" y="269" font-size="14" font-weight="600" fill="#c0caf5">Netflix<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">sureal</tspan></text>
+<text x="32" y="269" font-size="14" font-weight="600" fill="#c0caf5">AWS<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">2 projects</tspan></text>
 <rect x="330" y="257" width="410" height="14" rx="7" fill="#24283b"/>
-<rect x="330" y="257" width="25.6" height="14" rx="7" fill="#9ece6a"/>
-<text x="788" y="269" font-size="13" text-anchor="end" fill="#a9b1d6">2</text>
+<rect x="330" y="257" width="38.4" height="14" rx="7" fill="#9ece6a"/>
+<text x="788" y="269" font-size="13" text-anchor="end" fill="#a9b1d6">3</text>
 </g>
 <g style="animation-delay:0.30s">
-<text x="32" y="303" font-size="14" font-weight="600" fill="#c0caf5">Uber<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">causalml</tspan></text>
+<text x="32" y="303" font-size="14" font-weight="600" fill="#c0caf5">sktime<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">2 projects</tspan></text>
 <rect x="330" y="291" width="410" height="14" rx="7" fill="#24283b"/>
-<rect x="330" y="291" width="14.0" height="14" rx="7" fill="#e0af68"/>
-<text x="788" y="303" font-size="13" text-anchor="end" fill="#a9b1d6">1</text>
+<rect x="330" y="291" width="38.4" height="14" rx="7" fill="#e0af68"/>
+<text x="788" y="303" font-size="13" text-anchor="end" fill="#a9b1d6">3</text>
 </g>
 <g style="animation-delay:0.36s">
-<text x="32" y="337" font-size="14" font-weight="600" fill="#c0caf5">pandas<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9"></tspan></text>
+<text x="32" y="337" font-size="14" font-weight="600" fill="#c0caf5">Netflix<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">sureal</tspan></text>
 <rect x="330" y="325" width="410" height="14" rx="7" fill="#24283b"/>
 <rect x="330" y="325" width="25.6" height="14" rx="7" fill="#ff9e64"/>
 <text x="788" y="337" font-size="13" text-anchor="end" fill="#a9b1d6">2</text>
 </g>
 <g style="animation-delay:0.42s">
-<text x="32" y="371" font-size="14" font-weight="600" fill="#c0caf5">Lance<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9"></tspan></text>
+<text x="32" y="371" font-size="14" font-weight="600" fill="#c0caf5">pandas<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9"></tspan></text>
 <rect x="330" y="359" width="410" height="14" rx="7" fill="#24283b"/>
-<rect x="330" y="359" width="166.6" height="14" rx="7" fill="#f7768e"/>
-<text x="788" y="371" font-size="13" text-anchor="end" fill="#a9b1d6">13</text>
+<rect x="330" y="359" width="25.6" height="14" rx="7" fill="#f7768e"/>
+<text x="788" y="371" font-size="13" text-anchor="end" fill="#a9b1d6">2</text>
 </g>
 <g style="animation-delay:0.48s">
 <text x="32" y="405" font-size="14" font-weight="600" fill="#c0caf5">statsmodels<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9"></tspan></text>
@@ -60,10 +60,10 @@
 <text x="788" y="405" font-size="13" text-anchor="end" fill="#a9b1d6">2</text>
 </g>
 <g style="animation-delay:0.54s">
-<text x="32" y="439" font-size="14" font-weight="600" fill="#c0caf5">sktime<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">2 projects</tspan></text>
+<text x="32" y="439" font-size="14" font-weight="600" fill="#c0caf5">Uber<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">causalml</tspan></text>
 <rect x="330" y="427" width="410" height="14" rx="7" fill="#24283b"/>
-<rect x="330" y="427" width="38.4" height="14" rx="7" fill="#7aa2f7"/>
-<text x="788" y="439" font-size="13" text-anchor="end" fill="#a9b1d6">3</text>
+<rect x="330" y="427" width="14.0" height="14" rx="7" fill="#7aa2f7"/>
+<text x="788" y="439" font-size="13" text-anchor="end" fill="#a9b1d6">1</text>
 </g>
 <g style="animation-delay:0.60s">
 <text x="32" y="473" font-size="14" font-weight="600" fill="#c0caf5">PyMC<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">pytensor</tspan></text>

@@ -130,7 +130,9 @@ def card(merged, projects):
         f'<tspan fill="#c0caf5" font-weight="700">{projects}</tspan> open-source projects</text>',
         f'<line x1="32" y1="98" x2="{w-32}" y2="98" stroke="#2f334d"/>',
     ]
-    for i, (name, repos) in enumerate(merged.items()):
+    # Most merged first; the sort is stable, so ties stay in ORGS order
+    rows = sorted(merged.items(), key=lambda kv: -count(kv[1]))
+    for i, (name, repos) in enumerate(rows):
         y, n = top + i * row_h, count(repos)
         note = f"{len(repos)} projects" if len(repos) > 1 else label(next(iter(repos)))
         note = "" if note.lower() == name.lower() else note
