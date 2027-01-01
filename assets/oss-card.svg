@@ -14,8 +14,8 @@
 <g style="animation-delay:0.06s">
 <text x="32" y="167" font-size="14" font-weight="600" fill="#c0caf5">Apache<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">5 projects</tspan></text>
 <rect x="330" y="155" width="410" height="14" rx="7" fill="#24283b"/>
-<rect x="330" y="155" width="215.8" height="14" rx="7" fill="#7aa2f7"/>
-<text x="788" y="167" font-size="13" text-anchor="end" fill="#a9b1d6">20</text>
+<rect x="330" y="155" width="226.6" height="14" rx="7" fill="#7aa2f7"/>
+<text x="788" y="167" font-size="13" text-anchor="end" fill="#a9b1d6">21</text>
 </g>
 <g style="animation-delay:0.12s">
 <text x="32" y="201" font-size="14" font-weight="600" fill="#c0caf5">Lance<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9"></tspan></text>
