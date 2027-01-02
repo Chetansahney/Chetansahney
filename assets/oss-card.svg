@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="820" height="550" viewBox="0 0 820 550" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="584" viewBox="0 0 820 584" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">
 <style>g{animation:f .5s ease both}@keyframes f{from{opacity:0}}</style>
 <defs><linearGradient id="t" x1="0" x2="1"><stop offset="0" stop-color="#bb9af7"/><stop offset="1" stop-color="#7aa2f7"/></linearGradient></defs>
-<rect x="0.5" y="0.5" width="819" height="549" rx="14" fill="#1a1b27" stroke="#2f334d"/>
+<rect x="0.5" y="0.5" width="819" height="583" rx="14" fill="#1a1b27" stroke="#2f334d"/>
 <text x="32" y="48" font-size="22" font-weight="700" fill="url(#t)">Merged pull requests</text>
-<text x="32" y="78" font-size="14" fill="#a9b1d6">Fixes merged upstream in <tspan fill="#c0caf5" font-weight="700">33</tspan> open-source projects</text>
+<text x="32" y="78" font-size="14" fill="#a9b1d6">Fixes merged upstream in <tspan fill="#c0caf5" font-weight="700">34</tspan> open-source projects</text>
 <line x1="32" y1="98" x2="788" y2="98" stroke="#2f334d"/>
 <g style="animation-delay:0.00s">
 <text x="32" y="133" font-size="14" font-weight="600" fill="#c0caf5">Microsoft<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9">8 projects</tspan></text>
@@ -76,5 +76,11 @@
 <rect x="330" y="495" width="410" height="14" rx="7" fill="#24283b"/>
 <rect x="330" y="495" width="14.0" height="14" rx="7" fill="#73daca"/>
 <text x="788" y="507" font-size="13" text-anchor="end" fill="#a9b1d6">1</text>
+</g>
+<g style="animation-delay:0.72s">
+<text x="32" y="541" font-size="14" font-weight="600" fill="#c0caf5">Svelte<tspan dx="8" font-size="11" font-weight="400" fill="#7982a9"></tspan></text>
+<rect x="330" y="529" width="410" height="14" rx="7" fill="#24283b"/>
+<rect x="330" y="529" width="14.0" height="14" rx="7" fill="#9ece6a"/>
+<text x="788" y="541" font-size="13" text-anchor="end" fill="#a9b1d6">1</text>
 </g>
 </svg>
